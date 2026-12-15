@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아침 루틴</title>
+<style>
+:root{
+  --bg:#faf7f5; --card:#fff; --ink:#221b1b; --mute:#7a6f6f; --line:#ece4e0;
+  --accent:#c2415d; --accent-soft:#f6dfe4; --up:#d6342c; --down:#2563c9;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#181414; --card:#221c1c; --ink:#f3ecec; --mute:#a99d9d; --line:#352c2c;
+        --accent:#e8708a; --accent-soft:#3a2229; --up:#ff6b61; --down:#6aa2ff}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:18px;margin:0 auto 0 0;letter-spacing:-.2px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.35;cursor:default}
+.date{font-weight:600;min-width:150px;text-align:center}
+nav{max-width:980px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button{white-space:nowrap}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .k{color:var(--mute);font-size:12px}
+.tile .v{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.tile .s{color:var(--mute);font-size:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 4px}
+.note{color:var(--mute);font-size:12px;margin:0 0 10px}
+.srow{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;padding:5px 0}
+.srow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:12px;background:var(--accent-soft);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:6px}
+.srow .num{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.who{color:var(--mute);font-size:12px;margin:-2px 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:12px}
+td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){text-align:left}
+.up{color:var(--up)} .down{color:var(--down)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+@media(max-width:560px){.srow{grid-template-columns:84px 1fr 96px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>아침 루틴</h1>
+    <button id="prev" title="이전 날짜">‹</button>
+    <span class="date" id="date">-</span>
+    <button id="next" title="다음 날짜">›</button>
+    <button id="today">오늘</button>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"><div class="empty">불러오는 중</div></main>
+
+<script>
+const TABS = [
+  {k:'top50', n:'거래대금 TOP50'},
+  {k:'screener', n:'스크리너'},
+];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; };
+const fmt = (n, d=0) => Number(n).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const WD = ['일','월','화','수','목','금','토'];
+const nice = iso => { const d=new Date(iso+'T00:00:00'); return `${iso} (${WD[d.getDay()]})`; };
+
+const state = { tab: (location.hash||'#top50').slice(1), idx: [], pos: 0 };
+if(!TABS.some(t=>t.k===state.tab)) state.tab='top50';
+
+async function getJSON(path){
+  const r = await fetch(path, {cache:'no-cache'});
+  if(!r.ok) throw new Error(path+' '+r.status);
+  return r.json();
+}
+
+function renderTabs(){
+  const box = $('tabs'); box.replaceChildren();
+  TABS.forEach(t=>{
+    const b = el('button', t.k===state.tab?'on':'', t.n);
+    b.onclick = ()=>{ location.hash=t.k; state.tab=t.k; load(); };
+    box.append(b);
+  });
+}
+
+function tile(k, v, s){
+  const t = el('div','tile'); t.append(el('div','k',k), el('div','v',v));
+  if(s) t.append(el('div','s',s));
+  return t;
+}
+
+function renderTop50(d){
+  const main = $('main'); main.replaceChildren();
+
+  const tiles = el('div','tiles');
+  const specialPct = d.total_eok ? d.special_eok/d.total_eok*100 : 0;
+  tiles.append(
+    tile('TOP50 거래대금 합계', fmt(d.total_eok/10000,1)+'조', fmt(d.total_eok)+'억'),
+    tile('전자와 닉스 비중', fmt(specialPct,1)+'%', fmt(d.special_eok)+'억'),
+    tile('섹터 수', fmt(d.sectors.length), '전자와 닉스 제외'),
+  );
+  main.append(tiles);
+
+  const s1 = el('section');
+  s1.append(el('h2','',' 섹터별 거래대금 (전자와 닉스 제외)'.trim()));
+  s1.append(el('p','note','집중도 = 섹터 거래대금 / (TOP50 합계 - 전자와 닉스)'));
+  const max = Math.max(...d.sectors.map(s=>s.value_eok), 1);
+  d.sectors.forEach(s=>{
+    const row = el('div','srow');
+    const track = el('div','track'); const fill = el('div','fill');
+    fill.style.width = (s.value_eok/max*100)+'%'; track.append(fill);
+    row.append(
+      el('div','nm',s.sector), track,
+      el('div','num', `${fmt(s.value_eok)}억 / ${fmt(s.concentration_pct,1)}%`),
+    );
+    const who = el('div','who', `${s.count}종목: ${s.names.join(', ')}`);
+    s1.append(row, who);
+  });
+  main.append(s1);
+
+  const s2 = el('section');
+  s2.append(el('h2','','종목별 거래대금'), el('p','note', d.basis+' / 갱신 '+d.generated_at));
+  const wrap = el('div','tbl'); const tb = el('table');
+  const head = el('tr'); ['#','종목','섹터','거래대금(억)','종가','등락률'].forEach(h=>head.append(el('th','',h)));
+  tb.append(head);
+  d.rows.forEach(r=>{
+    const tr = el('tr');
+    const name = el('td'); name.append(document.createTextNode(r.name+' '));
+    if(r.special) name.append(el('span','tag',r.special));
+    const chg = el('td', r.change_pct>0?'up':r.change_pct<0?'down':'', (r.change_pct>0?'+':'')+fmt(r.change_pct,2)+'%');
+    tr.append(el('td','',r.rank), name, el('td','',r.sector), el('td','',fmt(r.value_eok)), el('td','',fmt(r.close)), chg);
+    tb.append(tr);
+  });
+  wrap.append(tb); s2.append(wrap); main.append(s2);
+}
+
+function renderEmpty(msg){
+  const m = $('main'); m.replaceChildren(el('div','empty',msg));
+}
+
+async function load(){
+  renderTabs();
+  $('date').textContent='-'; $('prev').disabled=$('next').disabled=$('today').disabled=true;
+  if(state.tab==='screener'){ renderEmpty('스크리너는 거래대금 TOP50 다음 단계에서 붙일 예정'); return; }
+  try{
+    state.idx = await getJSON(`data/${state.tab}/index.json`);
+  }catch(e){ renderEmpty('아직 쌓인 데이터가 없어요'); return; }
+  if(!state.idx.length){ renderEmpty('아직 쌓인 데이터가 없어요'); return; }
+  const want = new URLSearchParams(location.search).get('date');
+  const found = want ? state.idx.findIndex(e=>e.date===want) : -1;
+  state.pos = found>=0 ? found : 0;
+  show();
+}
+
+async function show(){
+  const e = state.idx[state.pos];
+  $('date').textContent = nice(e.date);
+  $('prev').disabled = state.pos>=state.idx.length-1;   // 목록은 최신순
+  $('next').disabled = state.pos<=0;
+  $('today').disabled = state.pos===0;
+  try{
+    const d = await getJSON(`data/${state.tab}/${e.date}.json`);
+    renderTop50(d);
+  }catch(err){ renderEmpty('이 날짜 자료를 불러오지 못했어요'); }
+}
+
+$('prev').onclick = ()=>{ if(state.pos<state.idx.length-1){ state.pos++; show(); } };
+$('next').onclick = ()=>{ if(state.pos>0){ state.pos--; show(); } };
+$('today').onclick = ()=>{ state.pos=0; show(); };
+window.addEventListener('hashchange', ()=>{ const k=(location.hash||'#top50').slice(1); if(TABS.some(t=>t.k===k)){ state.tab=k; load(); } });
+load();
+</script>
+</body>
+</html>
