@@ -1,0 +1,51 @@
+{
+  "_설명": "보는 종목 목록. 심볼은 Yahoo Finance 기준. 지우거나 추가하면 다음 실행부터 반영됨",
+  "us_indices": [
+    {"sym": "^GSPC", "name": "S&P500"},
+    {"sym": "^IXIC", "name": "나스닥"},
+    {"sym": "^DJI", "name": "다우"},
+    {"sym": "^SOX", "name": "필라델피아반도체"},
+    {"sym": "^VIX", "name": "VIX"}
+  ],
+  "macro": [
+    {"sym": "^TNX", "name": "미국채 10년물", "kind": "yield", "fred": "DGS10"},
+    {"sym": "CL=F", "name": "WTI", "kind": "price", "fred": "DCOILWTICO"},
+    {"sym": "DX-Y.NYB", "name": "달러인덱스", "kind": "price"},
+    {"sym": "KRW=X", "name": "원/달러", "kind": "price"}
+  ],
+  "us_stocks": [
+    {"sym": "NVDA", "name": "엔비디아"},
+    {"sym": "MSFT", "name": "마이크로소프트"},
+    {"sym": "AAPL", "name": "애플"},
+    {"sym": "GOOGL", "name": "알파벳"},
+    {"sym": "AMZN", "name": "아마존"},
+    {"sym": "META", "name": "메타"},
+    {"sym": "TSLA", "name": "테슬라"},
+    {"sym": "AVGO", "name": "브로드컴"}
+  ],
+  "peers": [
+    {"sym": "MU", "name": "마이크론", "tag": "메모리"},
+    {"sym": "SNDK", "name": "샌디스크", "tag": "메모리"},
+    {"sym": "WDC", "name": "웨스턴디지털", "tag": "메모리"},
+    {"sym": "TSM", "name": "TSMC ADR", "tag": "파운드리"},
+    {"sym": "ASML", "name": "ASML", "tag": "장비"},
+    {"sym": "AMAT", "name": "AMAT", "tag": "장비"},
+    {"sym": "LRCX", "name": "램리서치", "tag": "장비"},
+    {"sym": "KLAC", "name": "KLA", "tag": "장비"},
+    {"sym": "ENTG", "name": "엔테그리스", "tag": "소재"}
+  ],
+  "asia_indices": [
+    {"sym": "^N225", "name": "닛케이225"},
+    {"sym": "^TWII", "name": "대만 가권"},
+    {"sym": "^HSI", "name": "항셍"}
+  ],
+  "asia_stocks": [
+    {"sym": "8035.T", "name": "도쿄일렉트론", "tag": "장비"},
+    {"sym": "6857.T", "name": "어드밴테스트", "tag": "장비"},
+    {"sym": "6146.T", "name": "디스코", "tag": "장비"},
+    {"sym": "6920.T", "name": "레이저텍", "tag": "장비"},
+    {"sym": "6728.T", "name": "울박", "tag": "장비"},
+    {"sym": "2330.TW", "name": "TSMC", "tag": "파운드리"},
+    {"sym": "2454.TW", "name": "미디어텍", "tag": "팹리스"}
+  ]
+}

@@ -1,0 +1,39 @@
+name: morning
+
+# 아침 브리핑: 전일 미국 마감, 10년물, WTI, 전닉 해외 피어
+
+on:
+  schedule:
+    # 평일 07:30 KST (UTC 전날 22:30). 미국 정규장은 한국시간 새벽 5~6시에 마감
+    - cron: "30 22 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-push
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 해외 지표 수집
+        run: python collector/global_markets.py
+      - name: 변경분 커밋
+        run: |
+          git config user.name "morning-routine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "data: global $(date -u +%Y-%m-%d)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

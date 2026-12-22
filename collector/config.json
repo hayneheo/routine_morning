@@ -1,0 +1,21 @@
+{
+  "_설명": "수급 특이 종목 기준(임시값). 해인님 감에 맞게 숫자만 고치면 다음 실행부터 바로 반영됨. 금액 단위는 억원, 비율은 %",
+  "anomaly": {
+    "small_cap": {
+      "_설명": "갑자기 수급이 붙는 중소형주: 시총이 작은데 순매수가 시총 대비 크게 들어옴",
+      "max_cap_eok": 10000,
+      "min_net_eok": 10,
+      "min_net_pct_of_cap": 0.5,
+      "min_net_pct_of_value": 15,
+      "investors": ["외국인", "기관"]
+    },
+    "empty_house": {
+      "_설명": "빈집 대형주: 시총은 큰데 외국인 보유율이 낮은 종목에 외국인 순매수가 들어옴",
+      "min_cap_eok": 30000,
+      "max_foreign_pct": 15,
+      "min_net_eok": 50,
+      "investors": ["외국인"]
+    },
+    "max_rows": 15
+  }
+}
