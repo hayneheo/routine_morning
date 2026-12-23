@@ -1,0 +1,232 @@
+{
+ "date": "2026-12-23",
+ "us_session_date": "2026-12-22",
+ "generated_at": "2026-12-23 11:18 KST",
+ "us_indices": [
+  {
+   "sym": "^GSPC",
+   "name": "S&P500",
+   "price": 7318.0698,
+   "prev": 7349.1602,
+   "change_pct": -0.42,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "^IXIC",
+   "name": "나스닥",
+   "price": 24745.9805,
+   "prev": 25017.2793,
+   "change_pct": -1.08,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "^DJI",
+   "name": "다우",
+   "price": 49781.2305,
+   "prev": 49799.8281,
+   "change_pct": -0.04,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "^SOX",
+   "name": "필라델피아반도체",
+   "price": 9662.6348,
+   "prev": 10125.6201,
+   "change_pct": -4.57,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "^VIX",
+   "name": "VIX",
+   "price": 17.35,
+   "prev": 17.0,
+   "change_pct": 2.06,
+   "date": "2026-12-22"
+  }
+ ],
+ "macro": [
+  {
+   "sym": "^TNX",
+   "name": "미국채 10년물",
+   "price": 5.011,
+   "prev": 5.01,
+   "change_pct": 0.02,
+   "date": "2026-12-22",
+   "change_bp": 0.1
+  },
+  {
+   "sym": "CL=F",
+   "name": "WTI",
+   "price": 84.17,
+   "prev": 81.94,
+   "change_pct": 2.72,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "DX-Y.NYB",
+   "name": "달러인덱스",
+   "price": 106.181,
+   "prev": 106.16,
+   "change_pct": 0.02,
+   "date": "2026-12-22"
+  },
+  {
+   "sym": "KRW=X",
+   "name": "원/달러",
+   "price": 1337.78,
+   "prev": 1331.51,
+   "change_pct": 0.47,
+   "date": "2026-12-23"
+  }
+ ],
+ "us_stocks": [
+  {
+   "sym": "NVDA",
+   "name": "엔비디아",
+   "price": 141.44,
+   "prev": 141.22,
+   "change_pct": 0.16,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "MSFT",
+   "name": "마이크로소프트",
+   "price": 458.76,
+   "prev": 452.15,
+   "change_pct": 1.46,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "AAPL",
+   "name": "애플",
+   "price": 342.01,
+   "prev": 337.76,
+   "change_pct": 1.26,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "GOOGL",
+   "name": "알파벳",
+   "price": 290.16,
+   "prev": 282.49,
+   "change_pct": 2.72,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "AMZN",
+   "name": "아마존",
+   "price": 269.62,
+   "prev": 264.38,
+   "change_pct": 1.98,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "META",
+   "name": "메타",
+   "price": 722.49,
+   "prev": 712.46,
+   "change_pct": 1.41,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "TSLA",
+   "name": "테슬라",
+   "price": 391.54,
+   "prev": 393.33,
+   "change_pct": -0.46,
+   "date": "2026-12-21"
+  },
+  {
+   "sym": "AVGO",
+   "name": "브로드컴",
+   "price": 399.79,
+   "prev": 391.05,
+   "change_pct": 2.24,
+   "date": "2026-12-21"
+  }
+ ],
+ "peers": [
+  {
+   "sym": "MU",
+   "name": "마이크론",
+   "price": 800.0,
+   "prev": 806.37,
+   "change_pct": -0.79,
+   "date": "2026-12-21",
+   "tag": "메모리"
+  },
+  {
+   "sym": "SNDK",
+   "name": "샌디스크",
+   "price": 91.85,
+   "prev": 92.32,
+   "change_pct": -0.51,
+   "date": "2026-12-21",
+   "tag": "메모리"
+  },
+  {
+   "sym": "WDC",
+   "name": "웨스턴디지털",
+   "price": 366.45,
+   "prev": 365.1,
+   "change_pct": 0.37,
+   "date": "2026-12-21",
+   "tag": "메모리"
+  },
+  {
+   "sym": "TSM",
+   "name": "TSMC ADR",
+   "price": 358.04,
+   "prev": 355.06,
+   "change_pct": 0.84,
+   "date": "2026-12-21",
+   "tag": "파운드리"
+  },
+  {
+   "sym": "ASML",
+   "name": "ASML",
+   "price": 1408.5601,
+   "prev": 1434.4301,
+   "change_pct": -1.8,
+   "date": "2026-12-21",
+   "tag": "장비"
+  },
+  {
+   "sym": "AMAT",
+   "name": "AMAT",
+   "price": 317.75,
+   "prev": 328.26,
+   "change_pct": -3.2,
+   "date": "2026-12-21",
+   "tag": "장비"
+  },
+  {
+   "sym": "LRCX",
+   "name": "램리서치",
+   "price": 191.13,
+   "prev": 197.18,
+   "change_pct": -3.07,
+   "date": "2026-12-21",
+   "tag": "장비"
+  },
+  {
+   "sym": "KLAC",
+   "name": "KLA",
+   "price": 147.04,
+   "prev": 152.82,
+   "change_pct": -3.78,
+   "date": "2026-12-21",
+   "tag": "장비"
+  },
+  {
+   "sym": "ENTG",
+   "name": "엔테그리스",
+   "price": 156.83,
+   "prev": 159.95,
+   "change_pct": -1.95,
+   "date": "2026-12-21",
+   "tag": "소재"
+  }
+ ],
+ "errors": []
+}
