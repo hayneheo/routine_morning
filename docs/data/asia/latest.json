@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-23 14:49 KST",
+ "generated_at": "2026-12-23 22:35 KST",
  "note": "Yahoo 지연 시세(약 15분), 마지막 봉 대 직전 거래일 종가",
  "indices": [
   {
    "sym": "^N225",
    "name": "닛케이225",
-   "price": 60204.6016,
+   "price": 60196.6289,
    "prev": 61438.7617,
-   "change_pct": -2.01,
+   "change_pct": -2.02,
    "date": "2026-12-23"
   },
   {
    "sym": "^TWII",
    "name": "대만 가권",
-   "price": 37349.6719,
+   "price": 37271.1289,
    "prev": 39520.6914,
-   "change_pct": -5.49,
+   "change_pct": -5.69,
    "date": "2026-12-23"
   },
   {
    "sym": "^HSI",
    "name": "항셍",
-   "price": 22663.5,
+   "price": 22593.4902,
    "prev": 22214.8008,
-   "change_pct": 2.02,
+   "change_pct": 1.7,
    "date": "2026-12-23"
   }
  ],
@@ -31,63 +31,63 @@
   {
    "sym": "8035.T",
    "name": "도쿄일렉트론",
-   "price": 8020.0,
+   "price": 8061.0,
    "prev": 8270.0,
-   "change_pct": -3.02,
+   "change_pct": -2.53,
    "date": "2026-12-23",
    "tag": "장비"
   },
   {
    "sym": "6857.T",
    "name": "어드밴테스트",
-   "price": 27355.0,
+   "price": 27155.0,
    "prev": 28885.0,
-   "change_pct": -5.3,
+   "change_pct": -5.99,
    "date": "2026-12-23",
    "tag": "장비"
   },
   {
    "sym": "6146.T",
    "name": "디스코",
-   "price": 45140.0,
+   "price": 45110.0,
    "prev": 46310.0,
-   "change_pct": -2.53,
+   "change_pct": -2.59,
    "date": "2026-12-23",
    "tag": "장비"
   },
   {
    "sym": "6920.T",
    "name": "레이저텍",
-   "price": 38030.0,
+   "price": 37900.0,
    "prev": 39250.0,
-   "change_pct": -3.11,
+   "change_pct": -3.44,
    "date": "2026-12-23",
    "tag": "장비"
   },
   {
    "sym": "6728.T",
    "name": "울박",
-   "price": 6871.0,
+   "price": 6835.0,
    "prev": 6964.0,
-   "change_pct": -1.34,
+   "change_pct": -1.85,
    "date": "2026-12-23",
    "tag": "장비"
   },
   {
    "sym": "2330.TW",
    "name": "TSMC",
-   "price": 2075.0,
+   "price": 2065.0,
    "prev": 2145.0,
-   "change_pct": -3.26,
+   "change_pct": -3.73,
    "date": "2026-12-23",
    "tag": "파운드리"
   },
   {
    "sym": "2454.TW",
    "name": "미디어텍",
-   "price": 3540.0,
+   "price": 3510.0,
    "prev": 3730.0,
-   "change_pct": -5.09,
+   "change_pct": -5.9,
    "date": "2026-12-23",
    "tag": "팹리스"
   }
