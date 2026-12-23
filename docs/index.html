@@ -51,6 +51,11 @@ th.l,td.l{text-align:left}
 .up{color:var(--up)} .down{color:var(--down)}
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.hold-in{width:100%;min-height:150px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.bad{color:var(--mute)}
 .warn{color:var(--mute);font-size:12px;margin-top:8px}
 @media(max-width:560px){.srow{grid-template-columns:84px 1fr 96px}}
 </style>
@@ -74,6 +79,7 @@ const TABS = [
   {k:'brief',    n:'아침 브리핑',     dir:'global'},
   {k:'flows',    n:'수급',            dir:'flows'},
   {k:'top50',    n:'거래대금 TOP50',  dir:'top50'},
+  {k:'hold',     n:'보유종목',        local:true},
   {k:'screener', n:'스크리너'},
 ];
 const $ = id => document.getElementById(id);
@@ -278,6 +284,88 @@ function renderTop50(d){
   main.append(s2);
 }
 
+
+// ---------- 보유종목 (종목과 TP는 이 브라우저에만 저장, 서버로 안 보냄) ----------
+const HKEY = 'holdings.v1';
+const hLoad = () => { try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(_){ return []; } };
+const hSave = rows => { try{ localStorage.setItem(HKEY, JSON.stringify(rows)); return true; }catch(_){ return false; } };
+
+// 줄마다 "종목명 또는 코드, TP" (탭, 쉼표, 공백 모두 가능). 맨 끝 숫자를 TP로 읽음
+function parseHoldings(text){
+  const out = [];
+  text.split(/\r?\n/).forEach(line=>{
+    line = line.trim(); if(!line) return;
+    const m = line.match(/^(.*?)[\s,\t]+([\d][\d,\.]*)\s*(원)?$/);
+    if(!m) { out.push({q:line, tp:null}); return; }
+    out.push({q:m[1].replace(/[,\t]+$/,'').trim(), tp:Number(m[2].replace(/,/g,''))});
+  });
+  return out;
+}
+const hText = rows => rows.map(r=>r.q+', '+(r.tp==null?'':r.tp)).join('\n');
+
+function renderHold(prices){
+  const main = $('main'); main.replaceChildren();
+  const rows = hLoad();
+  const byName = {}, byCode = prices ? prices.stocks : {};
+  if(prices) Object.keys(byCode).forEach(c=>{ byName[byCode[c][0]] = c; });
+
+  const sec = el('section'); sec.append(el('h2','','내 보유종목'));
+  sec.append(el('p','note', prices
+    ? `종가 기준 ${prices.date}. 장 마감 후 갱신되고 장중 현재가는 아니에요. 종목과 TP는 이 브라우저에만 저장돼요`
+    : '시세 자료가 아직 없어요. 종목과 TP는 이 브라우저에만 저장돼요'));
+
+  const shown = rows.map(r=>{
+    const code = byCode[r.q] ? r.q : byName[r.q];
+    const px = code ? byCode[code] : null;
+    const up = (px && r.tp) ? (r.tp/px[1]-1)*100 : null;
+    return {r, code, px, up};
+  });
+
+  if(shown.length){
+    const ok = shown.filter(x=>x.up!==null);
+    const avg = ok.length ? ok.reduce((a,x)=>a+x.up,0)/ok.length : null;
+    const best = ok.length ? ok.reduce((a,x)=>x.up>a.up?x:a) : null;
+    const tiles = el('div','tiles');
+    tiles.append(tile('보유종목', fmt(shown.length)+'개'));
+    if(avg!==null){ const t=tile('평균 상승여력', sgn(avg,1,'%')); colorTileSub(t,0); t.querySelector('.v').className='v '+dir(avg); tiles.append(t); }
+    if(best) tiles.append(tile('상승여력 최대', best.px[0], sgn(best.up,1,'%')));
+    sec.append(tiles);
+    const sorted = shown.slice().sort((a,b)=>(b.up??-1e9)-(a.up??-1e9));
+    sec.append(table(
+      [{h:'종목',l:true},{h:'현재가(종가)'},{h:'등락률'},{h:'TP'},{h:'상승여력'}],
+      sorted.map(x=>[
+        {t: x.px ? x.px[0] : x.r.q + (prices?' (못 찾음)':'')},
+        x.px ? num(x.px[1]) : {t:null},
+        x.px ? chg(x.px[2]) : {t:null},
+        x.r.tp==null ? {t:null} : num(x.r.tp),
+        x.up===null ? {t:null} : {t:sgn(x.up,1,'%'), cls:dir(x.up)},
+      ])));
+    sec.append(el('p','warn','상승여력은 TP를 종가로 나눈 값에서 1을 뺀 퍼센트예요. 못 찾은 종목은 종목명을 KRX 표기와 똑같이 쓰거나 6자리 종목코드로 적어주세요'));
+  } else {
+    sec.append(el('div','empty','아래에 종목과 TP를 붙여넣고 저장하세요'));
+  }
+  main.append(sec);
+
+  const ed = el('section'); ed.append(el('h2','','종목과 TP 입력'));
+  ed.append(el('p','note','한 줄에 하나씩 "종목명 또는 코드, TP". 예: 한미반도체, 120000. 엑셀이나 노션 표에서 두 열을 복사해 붙여넣어도 돼요'));
+  const ta = el('textarea','hold-in'); ta.value = hText(rows); ta.placeholder = '피에스케이홀딩스, 50000\n000660, 300000';
+  ed.append(ta);
+  const btns = el('div','btns');
+  const save = el('button','pri','저장'); save.onclick = ()=>{
+    const parsed = parseHoldings(ta.value);
+    if(!hSave(parsed)) { alert('이 브라우저에서는 저장이 막혀 있어요'); return; }
+    renderHold(prices);
+  };
+  const clear = el('button','','전체 삭제'); clear.onclick = ()=>{ if(confirm('저장된 보유종목과 TP를 모두 지울까요?')){ hSave([]); renderHold(prices); } };
+  btns.append(save, clear); ed.append(btns); main.append(ed);
+}
+
+async function loadHold(){
+  let prices = null;
+  try{ prices = await getJSON('data/prices/latest.json'); }catch(_){}
+  renderHold(prices);
+}
+
 function renderEmpty(msg){
   const m = $('main'); m.replaceChildren(el('div','empty',msg));
 }
@@ -291,6 +379,7 @@ async function load(){
   renderTabs();
   $('date').textContent='-'; $('prev').disabled=$('next').disabled=$('today').disabled=true;
   const tab = tabOf(state.tab);
+  if(tab.local){ await loadHold(); return; }
   if(!tab.dir){ renderEmpty('스크리너는 다음 단계에서 붙일 예정'); return; }
   try{
     state.idx = await getJSON(`data/${tab.dir}/index.json`);

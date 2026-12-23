@@ -41,6 +41,12 @@ jobs:
           KRX_ID: ${{ secrets.KRX_ID }}
           KRX_PW: ${{ secrets.KRX_PW }}
         run: python collector/flows.py ${{ github.event.inputs.date }}
+      - name: 전 종목 종가 수집(보유종목 화면용)
+        if: ${{ !cancelled() }}
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
+        run: python collector/prices.py ${{ github.event.inputs.date }}
       - name: 변경분 커밋
         if: ${{ !cancelled() }}
         run: |

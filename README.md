@@ -6,11 +6,13 @@
 - 아침 브리핑: 전일 미국 지수, 주요 종목, 10년물, WTI, 달러인덱스, 원/달러, 전닉 해외 피어와 밸류체인, 아시아장 당일
 - 수급: 코스피와 코스닥 개인, 외국인, 기관 순매수, 자금이 들어오고 나가는 섹터, 수급 특이 종목
 - 거래대금 TOP50: 섹터별 집중도와 종목별 거래대금
+- 보유종목: 내 종목과 TP를 넣으면 종가 기준 현재가와 상승여력을 표로 보여줌. 종목과 TP는 이 브라우저(localStorage)에만 저장되고 저장소에는 올라가지 않음
 - 스크리너: 다음 단계
 
 ## 구조
 - collector/top50.py : KRX 거래대금 TOP50 (pykrx)
 - collector/flows.py : KRX 투자자별 수급, 섹터 자금 흐름, 수급 특이 종목 (pykrx)
+- collector/prices.py : 코스피와 코스닥 전 종목 종가 (보유종목 화면용, 공개 시세만)
 - collector/global_markets.py : 해외 지표 (Yahoo Finance, 10년물과 WTI는 막히면 FRED로 대체)
 - collector/config.json : 수급 특이 종목 기준 (임시값, 숫자만 고치면 됨)
 - collector/markets.json : 해외에서 볼 종목 목록 (추가와 삭제 가능)
