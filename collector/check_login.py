@@ -20,5 +20,8 @@ try:
     d = r.json()
     print("_error_code:", d.get("_error_code"))
     print("_error_message:", d.get("_error_message"))
+    if d.get("_error_code") != "CD001":
+        raise SystemExit("로그인 실패 (CD001 이 정상). 위 코드와 메시지를 확인")
+    print("로그인 정상")
 except Exception as e:
     print("JSON 아님. 앞부분:", r.text[:200].replace("\n", " "))
