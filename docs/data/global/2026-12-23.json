@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "us_session_date": "2026-12-22",
- "generated_at": "2026-12-23 11:22 KST",
+ "generated_at": "2026-12-23 11:40 KST",
  "us_indices": [
   {
    "sym": "^GSPC",
@@ -57,15 +57,15 @@
   {
    "sym": "CL=F",
    "name": "WTI",
-   "price": 84.14,
+   "price": 83.95,
    "prev": 81.94,
-   "change_pct": 2.68,
+   "change_pct": 2.45,
    "date": "2026-12-22"
   },
   {
    "sym": "DX-Y.NYB",
    "name": "달러인덱스",
-   "price": 106.166,
+   "price": 106.17,
    "prev": 106.16,
    "change_pct": 0.01,
    "date": "2026-12-22"
@@ -73,9 +73,9 @@
   {
    "sym": "KRW=X",
    "name": "원/달러",
-   "price": 1338.28,
+   "price": 1337.52,
    "prev": 1331.51,
-   "change_pct": 0.51,
+   "change_pct": 0.45,
    "date": "2026-12-23"
   }
  ],
