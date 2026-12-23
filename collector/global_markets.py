@@ -49,6 +49,14 @@ def parse_yahoo(payload: dict) -> dict:
             continue
         d = dt.datetime.fromtimestamp(t + offset, dt.timezone.utc).date().isoformat()
         by_date[d] = float(c)  # 같은 날짜가 중복되면 마지막 값
+    # 개별 종목은 마지막 일봉 종가가 비어(None) 오는 경우가 있음. 그날 시세 시각의 regularMarketPrice 로 채움
+    meta = res["meta"]
+    px, rt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if ts and closes and closes[-1] is None and px is not None and rt:
+        last_d = dt.datetime.fromtimestamp(ts[-1] + offset, dt.timezone.utc).date().isoformat()
+        rt_d = dt.datetime.fromtimestamp(rt + offset, dt.timezone.utc).date().isoformat()
+        if rt_d == last_d:
+            by_date[last_d] = float(px)
     days = sorted(by_date)
     if len(days) < 2:
         raise ValueError("종가가 2개 미만")
