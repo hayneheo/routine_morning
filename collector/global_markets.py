@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data"
 MARKETS_PATH = Path(__file__).resolve().parent / "markets.json"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; morning-routine/1.0)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; research-dashboard/1.0)"}
 
 
 def kst_now() -> dt.datetime:
