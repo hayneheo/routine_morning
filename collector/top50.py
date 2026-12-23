@@ -120,7 +120,18 @@ def update_index(date_iso: str, generated_at: str) -> None:
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def too_early(argv: list[str]) -> bool:
+    """날짜를 직접 주지 않았고 오늘 정규장(15:30)이 아직 안 끝났으면 True. 장중 반쪽 데이터 저장 방지."""
+    if len(argv) > 1:
+        return False
+    now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)
+    return now.weekday() < 5 and (now.hour, now.minute) < (15, 40)
+
+
 def main(argv: list[str]) -> int:
+    if too_early(argv):
+        print("정규장 마감(15:30) 전이라 건너뜀. 장 마감 뒤에 실행하거나 날짜(YYYYMMDD)를 직접 입력")
+        return 0
     day = dt.datetime.strptime(argv[1], "%Y%m%d").date() if len(argv) > 1 else kst_today()
     date_str, date_iso = day.strftime("%Y%m%d"), day.isoformat()
 

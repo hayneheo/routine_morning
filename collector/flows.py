@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from top50 import EOK, SPECIAL, kst_today, load_sector_overrides  # noqa: E402
+from top50 import EOK, SPECIAL, kst_today, load_sector_overrides, too_early  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "flows"
@@ -222,6 +222,9 @@ def load_prev(date_iso: str) -> dict | None:
 
 
 def main(argv: list[str]) -> int:
+    if too_early(argv):
+        print("정규장 마감(15:30) 전이라 건너뜀. 투자자별 수급은 마감 뒤에 공시됨")
+        return 0
     day = dt.datetime.strptime(argv[1], "%Y%m%d").date() if len(argv) > 1 else kst_today()
     date_str, date_iso = day.strftime("%Y%m%d"), day.isoformat()
 
