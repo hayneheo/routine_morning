@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-23 11:16 KST",
+ "basis": "KRX 정규시장 기준, 전자와 닉스는 섹터에서 제외하고 따로 표시",
+ "investors": {
+  "KOSPI": {
+   "개인": 9832.6,
+   "외국인": -11279.5,
+   "기관": 79.8
+  },
+  "KOSDAQ": {
+   "개인": 3072.3,
+   "외국인": -1760.8,
+   "기관": -1462.1
+  }
+ },
+ "sectors": [
+  {
+   "sector": "운송장비·부품",
+   "count": 141,
+   "value_eok": 16774.5,
+   "value_chg_pct": null,
+   "foreign_eok": -772.5,
+   "inst_eok": 1749.8,
+   "retail_eok": -908.3,
+   "smart_eok": 977.3
+  },
+  {
+   "sector": "제약",
+   "count": 188,
+   "value_eok": 5302.8,
+   "value_chg_pct": null,
+   "foreign_eok": 297.6,
+   "inst_eok": -30.2,
+   "retail_eok": -284.3,
+   "smart_eok": 267.4
+  },
+  {
+   "sector": "IT 서비스",
+   "count": 262,
+   "value_eok": 26760.1,
+   "value_chg_pct": null,
+   "foreign_eok": 155.5,
+   "inst_eok": 3.2,
+   "retail_eok": -215.5,
+   "smart_eok": 158.7
+  },
+  {
+   "sector": "오락·문화",
+   "count": 68,
+   "value_eok": 788.4,
+   "value_chg_pct": null,
+   "foreign_eok": 48.4,
+   "inst_eok": 106.3,
+   "retail_eok": -140.2,
+   "smart_eok": 154.7
+  },
+  {
+   "sector": "유통",
+   "count": 168,
+   "value_eok": 2666.3,
+   "value_chg_pct": null,
+   "foreign_eok": -130.1,
+   "inst_eok": 270.5,
+   "retail_eok": -155.1,
+   "smart_eok": 140.4
+  },
+  {
+   "sector": "보험",
+   "count": 13,
+   "value_eok": 1556.9,
+   "value_chg_pct": null,
+   "foreign_eok": -89.7,
+   "inst_eok": 221.3,
+   "retail_eok": -118.1,
+   "smart_eok": 131.6
+  },
+  {
+   "sector": "기타금융",
+   "count": 97,
+   "value_eok": 9873.7,
+   "value_chg_pct": null,
+   "foreign_eok": 166.8,
+   "inst_eok": -47.6,
+   "retail_eok": -236.1,
+   "smart_eok": 119.2
+  },
+  {
+   "sector": "운송·창고",
+   "count": 30,
+   "value_eok": 1171.9,
+   "value_chg_pct": null,
+   "foreign_eok": 212.9,
+   "inst_eok": -116.4,
+   "retail_eok": -107.9,
+   "smart_eok": 96.5
+  },
+  {
+   "sector": "통신",
+   "count": 14,
+   "value_eok": 1021.9,
+   "value_chg_pct": null,
+   "foreign_eok": 137.5,
+   "inst_eok": -80.7,
+   "retail_eok": -59.4,
+   "smart_eok": 56.8
+  },
+  {
+   "sector": "건설",
+   "count": 63,
+   "value_eok": 952.7,
+   "value_chg_pct": null,
+   "foreign_eok": -10.0,
+   "inst_eok": 57.1,
+   "retail_eok": -48.7,
+   "smart_eok": 47.1
+  },
+  {
+   "sector": "금속",
+   "count": 140,
+   "value_eok": 3916.7,
+   "value_chg_pct": null,
+   "foreign_eok": -116.6,
+   "inst_eok": 163.7,
+   "retail_eok": -188.6,
+   "smart_eok": 47.1
+  },
+  {
+   "sector": "섬유·의류",
+   "count": 50,
+   "value_eok": 186.1,
+   "value_chg_pct": null,
+   "foreign_eok": 29.1,
+   "inst_eok": -3.7,
+   "retail_eok": -27.1,
+   "smart_eok": 25.4
+  },
+  {
+   "sector": "금융",
+   "count": 113,
+   "value_eok": 1835.7,
+   "value_chg_pct": null,
+   "foreign_eok": 107.5,
+   "inst_eok": -93.3,
+   "retail_eok": -0.5,
+   "smart_eok": 14.2
+  },
+  {
+   "sector": "은행",
+   "count": 4,
+   "value_eok": 128.6,
+   "value_chg_pct": null,
+   "foreign_eok": 15.3,
+   "inst_eok": -7.3,
+   "retail_eok": -11.1,
+   "smart_eok": 8.0
+  },
+  {
+   "sector": "농업 임업 및 어업",
+   "count": 4,
+   "value_eok": 4.7,
+   "value_chg_pct": null,
+   "foreign_eok": 0.3,
+   "inst_eok": 0.7,
+   "retail_eok": -1.5,
+   "smart_eok": 1.0
+  },
+  {
+   "sector": "출판·매체복제",
+   "count": 2,
+   "value_eok": 13.8,
+   "value_chg_pct": null,
+   "foreign_eok": -0.4,
+   "inst_eok": 0.1,
+   "retail_eok": 0.3,
+   "smart_eok": -0.3
+  },
+  {
+   "sector": "전기·가스·수도",
+   "count": 3,
+   "value_eok": 13.2,
+   "value_chg_pct": null,
+   "foreign_eok": -0.7,
+   "inst_eok": -0.0,
+   "retail_eok": 3.0,
+   "smart_eok": -0.7
+  },
+  {
+   "sector": "기타제조",
+   "count": 24,
+   "value_eok": 43.3,
+   "value_chg_pct": null,
+   "foreign_eok": -0.9,
+   "inst_eok": -1.3,
+   "retail_eok": 0.7,
+   "smart_eok": -2.2
+  },
+  {
+   "sector": "부동산",
+   "count": 26,
+   "value_eok": 72.7,
+   "value_chg_pct": null,
+   "foreign_eok": 2.3,
+   "inst_eok": -6.3,
+   "retail_eok": 2.0,
+   "smart_eok": -4.0
+  },
+  {
+   "sector": "비금속",
+   "count": 38,
+   "value_eok": 276.3,
+   "value_chg_pct": null,
+   "foreign_eok": 20.0,
+   "inst_eok": -35.6,
+   "retail_eok": 15.1,
+   "smart_eok": -15.6
+  },
+  {
+   "sector": "전기·가스",
+   "count": 10,
+   "value_eok": 559.3,
+   "value_chg_pct": null,
+   "foreign_eok": -80.9,
+   "inst_eok": 17.4,
+   "retail_eok": 63.0,
+   "smart_eok": -63.5
+  },
+  {
+   "sector": "의료·정밀기기",
+   "count": 110,
+   "value_eok": 2612.6,
+   "value_chg_pct": null,
+   "foreign_eok": -159.7,
+   "inst_eok": 92.9,
+   "retail_eok": 67.4,
+   "smart_eok": -66.8
+  },
+  {
+   "sector": "음식료·담배",
+   "count": 93,
+   "value_eok": 958.8,
+   "value_chg_pct": null,
+   "foreign_eok": 33.7,
+   "inst_eok": -102.5,
+   "retail_eok": 68.7,
+   "smart_eok": -68.8
+  },
+  {
+   "sector": "증권",
+   "count": 29,
+   "value_eok": 762.5,
+   "value_chg_pct": null,
+   "foreign_eok": -151.5,
+   "inst_eok": 80.9,
+   "retail_eok": 62.2,
+   "smart_eok": -70.6
+  },
+  {
+   "sector": "일반서비스",
+   "count": 183,
+   "value_eok": 8895.3,
+   "value_chg_pct": null,
+   "foreign_eok": -113.6,
+   "inst_eok": -112.3,
+   "retail_eok": 25.3,
+   "smart_eok": -225.9
+  },
+  {
+   "sector": "화학",
+   "count": 248,
+   "value_eok": 5163.9,
+   "value_chg_pct": null,
+   "foreign_eok": -77.6,
+   "inst_eok": -169.6,
+   "retail_eok": 262.5,
+   "smart_eok": -247.2
+  },
+  {
+   "sector": "종이·목재",
+   "count": 28,
+   "value_eok": 290.9,
+   "value_chg_pct": null,
+   "foreign_eok": -258.5,
+   "inst_eok": 0.7,
+   "retail_eok": -1.4,
+   "smart_eok": -257.8
+  },
+  {
+   "sector": "기계·장비",
+   "count": 221,
+   "value_eok": 11121.1,
+   "value_chg_pct": null,
+   "foreign_eok": -629.8,
+   "inst_eok": -1042.8,
+   "retail_eok": 1590.3,
+   "smart_eok": -1672.6
+  },
+  {
+   "sector": "전기·전자",
+   "count": 400,
+   "value_eok": 36256.0,
+   "value_chg_pct": null,
+   "foreign_eok": -1902.4,
+   "inst_eok": -2236.8,
+   "retail_eok": 4239.0,
+   "smart_eok": -4139.2
+  }
+ ],
+ "special": {
+  "전자": {
+   "foreign_eok": -6679.8,
+   "inst_eok": 517.2,
+   "retail_eok": 5452.0
+  },
+  "닉스": {
+   "foreign_eok": -3092.5,
+   "inst_eok": -577.7,
+   "retail_eok": 3557.0
+  }
+ },
+ "anomalies": {
+  "small_cap": [
+   {
+    "ticker": "059210",
+    "name": "메타바이오메드",
+    "market": "KOSDAQ",
+    "sector": "제약",
+    "who": "기관",
+    "net_eok": 36.4,
+    "cap_eok": 1231,
+    "pct_of_cap": 2.96,
+    "pct_of_value": 15.2,
+    "foreign_pct": 4.3,
+    "close": 4520,
+    "change_pct": -10.67
+   },
+   {
+    "ticker": "129920",
+    "name": "대성하이텍",
+    "market": "KOSDAQ",
+    "sector": "기계·장비",
+    "who": "외국인",
+    "net_eok": 21.4,
+    "cap_eok": 2243,
+    "pct_of_cap": 0.95,
+    "pct_of_value": 15.4,
+    "foreign_pct": 9.2,
+    "close": 13330,
+    "change_pct": 2.93
+   },
+   {
+    "ticker": "494120",
+    "name": "큐리오시스",
+    "market": "KOSDAQ",
+    "sector": "의료·정밀기기",
+    "who": "기관",
+    "net_eok": 31.1,
+    "cap_eok": 4036,
+    "pct_of_cap": 0.77,
+    "pct_of_value": 19.1,
+    "foreign_pct": 5.8,
+    "close": 26450,
+    "change_pct": 0.76
+   },
+   {
+    "ticker": "0053F0",
+    "name": "티앤이코리아",
+    "market": "KOSDAQ",
+    "sector": "기계·장비",
+    "who": "기관",
+    "net_eok": 19.6,
+    "cap_eok": 2900,
+    "pct_of_cap": 0.68,
+    "pct_of_value": 18.8,
+    "foreign_pct": 9.4,
+    "close": 25550,
+    "change_pct": -0.78
+   },
+   {
+    "ticker": "490470",
+    "name": "세미파이브",
+    "market": "KOSDAQ",
+    "sector": "일반서비스",
+    "who": "외국인",
+    "net_eok": 36.1,
+    "cap_eok": 5773,
+    "pct_of_cap": 0.62,
+    "pct_of_value": 29.0,
+    "foreign_pct": 4.2,
+    "close": 16820,
+    "change_pct": -6.03
+   },
+   {
+    "ticker": "091580",
+    "name": "상신이디피",
+    "market": "KOSDAQ",
+    "sector": "전기·전자",
+    "who": "외국인",
+    "net_eok": 13.3,
+    "cap_eok": 2636,
+    "pct_of_cap": 0.5,
+    "pct_of_value": 19.2,
+    "foreign_pct": 4.1,
+    "close": 19780,
+    "change_pct": -9.68
+   }
+  ],
+  "empty_house": [
+   {
+    "ticker": "0126Z0",
+    "name": "삼성에피스홀딩스",
+    "market": "KOSPI",
+    "sector": "기타금융",
+    "who": "외국인",
+    "net_eok": 170.5,
+    "cap_eok": 100279,
+    "pct_of_cap": 0.17,
+    "pct_of_value": 16.9,
+    "foreign_pct": 3.8,
+    "close": 403000,
+    "change_pct": 14.16
+   },
+   {
+    "ticker": "207940",
+    "name": "삼성바이오로직스",
+    "market": "KOSPI",
+    "sector": "제약",
+    "who": "외국인",
+    "net_eok": 103.7,
+    "cap_eok": 682281,
+    "pct_of_cap": 0.02,
+    "pct_of_value": 12.6,
+    "foreign_pct": 12.4,
+    "close": 1405000,
+    "change_pct": 2.93
+   },
+   {
+    "ticker": "036460",
+    "name": "한국가스공사",
+    "market": "KOSPI",
+    "sector": "전기·가스",
+    "who": "외국인",
+    "net_eok": 64.7,
+    "cap_eok": 34063,
+    "pct_of_cap": 0.19,
+    "pct_of_value": 53.6,
+    "foreign_pct": 14.3,
+    "close": 36900,
+    "change_pct": 2.07
+   },
+   {
+    "ticker": "003670",
+    "name": "포스코퓨처엠",
+    "market": "KOSPI",
+    "sector": "전기·전자",
+    "who": "외국인",
+    "net_eok": 62.2,
+    "cap_eok": 154589,
+    "pct_of_cap": 0.04,
+    "pct_of_value": 14.0,
+    "foreign_pct": 9.4,
+    "close": 173800,
+    "change_pct": -1.14
+   }
+  ]
+ }
+}
