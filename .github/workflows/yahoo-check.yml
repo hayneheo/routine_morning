@@ -1,0 +1,27 @@
+name: yahoo-check
+
+# 해외 시세 날짜가 어긋날 때 Yahoo 원본 일봉을 확인하는 진단용
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Yahoo 일봉 원본 확인
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime as dt
+          for sym in ["^GSPC", "^SOX", "MU", "NVDA", "AMAT"]:
+              url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10d&interval=1d"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              r = json.load(urllib.request.urlopen(req, timeout=20))["chart"]["result"][0]
+              m = r["meta"]
+              print(sym, "gmtoffset", m.get("gmtoffset"), "marketState", m.get("marketState"),
+                    "regularMarketTime", dt.datetime.utcfromtimestamp(m.get("regularMarketTime", 0)), "UTC",
+                    "regularMarketPrice", m.get("regularMarketPrice"))
+              ts, cl = r["timestamp"], r["indicators"]["quote"][0]["close"]
+              for t, c in list(zip(ts, cl))[-4:]:
+                  print("   ", dt.datetime.utcfromtimestamp(t), "UTC", c)
+          PY
