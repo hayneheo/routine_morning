@@ -52,6 +52,8 @@ def main() -> int:
             fail.append(t)
             continue
         df = df.rename(columns={"시가": "open", "고가": "high", "저가": "low", "종가": "close", "거래량": "volume", "거래대금": "value"})
+        if "value" not in df.columns:  # 종목별 일봉에는 거래대금이 없을 수 있음 -> 종가 x 거래량으로 근사
+            df["value"] = df["close"] * df["volume"]
         df = df[["open", "high", "low", "close", "volume", "value"]].copy()
         df["ticker"] = t
         df.index.name = "date"
