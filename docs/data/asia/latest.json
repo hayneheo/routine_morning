@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-28 15:00 KST",
+ "generated_at": "2026-12-29 01:19 KST",
  "note": "Yahoo 지연 시세(약 15분), 마지막 봉 대 직전 거래일 종가",
  "indices": [
   {
    "sym": "^N225",
    "name": "닛케이225",
-   "price": 59914.6992,
+   "price": 59947.27,
    "prev": 60245.0391,
-   "change_pct": -0.55,
+   "change_pct": -0.49,
    "date": "2026-12-28"
   },
   {
    "sym": "^TWII",
    "name": "대만 가권",
-   "price": 37870.3398,
+   "price": 37870.34,
    "prev": 38040.0195,
    "change_pct": -0.45,
    "date": "2026-12-28"
@@ -21,9 +21,9 @@
   {
    "sym": "^HSI",
    "name": "항셍",
-   "price": 22419.7305,
+   "price": 22383.55,
    "prev": 22697.4102,
-   "change_pct": -1.22,
+   "change_pct": -1.38,
    "date": "2026-12-28"
   }
  ],
@@ -31,45 +31,45 @@
   {
    "sym": "8035.T",
    "name": "도쿄일렉트론",
-   "price": 7990.0,
+   "price": 7987.0,
    "prev": 8022.0,
-   "change_pct": -0.4,
+   "change_pct": -0.44,
    "date": "2026-12-28",
    "tag": "장비"
   },
   {
    "sym": "6857.T",
    "name": "어드밴테스트",
-   "price": 26295.0,
+   "price": 26340.0,
    "prev": 26625.0,
-   "change_pct": -1.24,
+   "change_pct": -1.07,
    "date": "2026-12-28",
    "tag": "장비"
   },
   {
    "sym": "6146.T",
    "name": "디스코",
-   "price": 45570.0,
+   "price": 45740.0,
    "prev": 45630.0,
-   "change_pct": -0.13,
+   "change_pct": 0.24,
    "date": "2026-12-28",
    "tag": "장비"
   },
   {
    "sym": "6920.T",
    "name": "레이저텍",
-   "price": 37040.0,
+   "price": 37220.0,
    "prev": 37230.0,
-   "change_pct": -0.51,
+   "change_pct": -0.03,
    "date": "2026-12-28",
    "tag": "장비"
   },
   {
    "sym": "6728.T",
    "name": "울박",
-   "price": 6907.0,
+   "price": 6934.0,
    "prev": 6850.0,
-   "change_pct": 0.83,
+   "change_pct": 1.23,
    "date": "2026-12-28",
    "tag": "장비"
   },
