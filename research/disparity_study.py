@@ -154,7 +154,7 @@ def run(prices: pd.DataFrame, meta: pd.DataFrame, index: pd.DataFrame, out_dir: 
 
     data = {t: prep(g) for t, g in prices.groupby("ticker")}
     flags = {t: signal_flags(d) for t, d in data.items()}
-    cap_rank = meta["cap_now"].rank(ascending=False)
+    cap_rank = meta["cap_now"].rank(ascending=False).fillna(999)
 
     result = {"meta": {"last_date": str(last_date.date()), "universe": len(data), "ev_start": EV_START,
                        "main_T": MAIN_T, "dd_end": DD_END, "cooldown": COOLDOWN, "min_value_eok": MIN_VALUE / 1e8}}
@@ -245,7 +245,7 @@ def run(prices: pd.DataFrame, meta: pd.DataFrame, index: pd.DataFrame, out_dir: 
         mkt_up = bool(idx[m].iat[pos] > idx_ma60[m].iat[pos]) if pos >= 0 and not np.isnan(idx_ma60[m].iat[pos]) else None
         ev_detail.append({
             **{k: row[k] for k in ("ticker", "market")}, "name": meta.at[t, "name"], "date": str(row["date"].date()),
-            "cap_rank": int(cap_rank.get(t, 999)), "mkt_up": mkt_up,
+            "cap_rank": int(cap_rank.get(t, 999)) if pd.notna(cap_rank.get(t, 999)) else 999, "mkt_up": mkt_up,
             "S0": float(d["S"].iat[i]), "d20_0": float(d["d20"].iat[i]), "s5_0": float(d["s5"].iat[i]),
             **{f"r{h}": row[f"r{h}"] for h in HORIZONS}, **{f"x{h}": row[f"x{h}"] for h in HORIZONS},
             **{k: v for k, v in a.items() if k != "sigs"}, "sigs": a["sigs"],
