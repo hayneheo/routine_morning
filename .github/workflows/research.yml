@@ -3,6 +3,11 @@ name: research-study
 # 이격도 모멘텀 이벤트 스터디 (수동 실행). 공개 시세만 사용, 결과는 research/results 에 커밋
 on:
   workflow_dispatch:
+    inputs:
+      reuse:
+        description: "저장된 데이터 재사용 (분석만 다시)"
+        type: boolean
+        default: false
 
 jobs:
   study:
@@ -16,11 +21,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r collector/requirements.txt numpy
+      - name: 캐시 복원
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: research/data
+          key: research-data-${{ github.run_id }}
+          restore-keys: research-data-
       - name: 일봉 수집
+        if: steps.cache.outputs.cache-hit != 'true' && inputs.reuse != true
         env:
           KRX_ID: ${{ secrets.KRX_ID }}
           KRX_PW: ${{ secrets.KRX_PW }}
         run: python research/fetch_data.py
+      - name: 캐시 저장
+        if: ${{ !cancelled() && hashFiles('research/data/prices.csv.gz') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: research/data
+          key: research-data-${{ github.run_id }}
       - name: 분석
         run: python research/disparity_study.py
       - name: 결과 커밋

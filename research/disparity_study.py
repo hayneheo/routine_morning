@@ -211,8 +211,9 @@ def run(prices: pd.DataFrame, meta: pd.DataFrame, index: pd.DataFrame, out_dir: 
     allpanel["pS"] = allpanel.groupby("date")["S"].rank(pct=True)
     allpanel["pD"] = allpanel.groupby("date")["s5"].rank(pct=True)
     for col, key in (("pS", "decile_S"), ("pD", "decile_s5")):
-        allpanel["dec"] = np.minimum((allpanel[col] * 10).astype(int), 9) + 1
-        g = allpanel.dropna(subset=["x20"]).groupby("dec")
+        sub = allpanel.dropna(subset=[col, "x20"]).copy()
+        sub["dec"] = np.minimum((sub[col] * 10).astype(int), 9) + 1
+        g = sub.groupby("dec")
         result[key] = [{"decile": int(k), "n": int(len(v)), "ex20_mean": float(v["x20"].mean()),
                         "ex20_median": float(v["x20"].median()), "r20_mean": float(v["r20"].mean()),
                         "hit20": float((v["x20"] > 0).mean())} for k, v in g]
