@@ -51,30 +51,22 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(t, "isin ERR", repr(e)[:150]); continue
         print(t, "isin", isin)
-        out = None
-        for bld in ("dbms/MDC/STAT/standard/MDCSTAT04501", "dbms/MDC/STAT/standard/MDCSTAT04601"):
-            try:
-                out = krx_post(bld, isuCd=isin, strtDd=f, endDd=t_)
-                key = next(iter(out)) if out else None
-                data = out.get("output") or out.get("OutBlock_1") or []
-                print(t, bld, "keys", list(out.keys()), "n", len(data), "sample", data[:1])
-                if data:
-                    break
-            except Exception as e:  # noqa: BLE001
-                print(t, bld, "ERR", repr(e)[:200])
-        if not out:
+        try:
+            from pykrx.website.krx.etx.core import 개별종목시세_ETF
+            raw = 개별종목시세_ETF().fetch(f, t_, isin)
+        except Exception as e:  # noqa: BLE001
+            print(t, "fetch ERR", repr(e)[:200]); continue
+        print(t, "raw cols", list(raw.columns), len(raw))
+        shk = next((k for k in raw.columns if "LIST_SHRS" in k), None)
+        anyk = next((k for k in raw.columns if "NETASST" in k or "TOTAMT" in k), None)
+        print(t, "shares col", shk, "aum col", anyk)
+        if not shk:
             continue
-        data = out.get("output") or out.get("OutBlock_1") or []
-        for r in data:
-            ks = r.keys()
-            shk = next((k for k in ks if "LIST_SHRS" in k), None)
-            nvk = next((k for k in ks if k == "LST_NAV" or k == "NAV"), None)
-            dk = next((k for k in ks if k == "TRD_DD"), None)
-            if not (shk and nvk and dk):
-                continue
-            to_f = lambda v: float(str(v).replace(",", ""))
-            rows.append({"date": r[dk].replace("/", "-"), "ticker": t, "nav": to_f(r[nvk]),
-                         "shares": to_f(r[shk]), "aum": to_f(r[shk]) * to_f(r[nvk])})
+        to_f = lambda v: float(str(v).replace(",", ""))
+        for _, r in raw.iterrows():
+            nav = to_f(r["LST_NAV"]); sh_ = to_f(r[shk])
+            rows.append({"date": str(r["TRD_DD"]).replace("/", "-"), "ticker": t, "nav": nav,
+                         "shares": sh_, "aum": to_f(r[anyk]) if anyk else sh_ * nav})
     h = pd.DataFrame(rows)
     if h.empty:
         print("no data"); return 1
