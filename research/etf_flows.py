@@ -14,6 +14,17 @@ START = date(2025, 12, 15)
 OUT = Path(__file__).parent / "results"
 
 
+def krx_post(bld, **kw):
+    import requests
+    from pykrx.website.comm import webio
+    sess = getattr(webio, "_session", None) or getattr(webio, "session", None) or requests
+    payload = {"bld": bld, "locale": "ko_KR", "share": "1", "money": "1", "csvxls_isNo": "false"}
+    payload.update(kw)
+    hdr = {"User-Agent": "Mozilla/5.0", "Referer": "http://data.krx.co.kr/contents/MDC/MDI/mdiLoader"}
+    r = sess.post("http://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd", data=payload, headers=hdr, timeout=30)
+    return r.json()
+
+
 def daily(d: date):
     ds = d.strftime("%Y%m%d")
     try:
@@ -35,23 +46,35 @@ def main() -> int:
             print(t, "etf cols", list(nv.columns), len(nv))
         except Exception as e:  # noqa: BLE001
             print(t, "ohlcv ERR", repr(e)[:150]); continue
-        sh = None
-        for fn in ("get_market_cap_by_date",):
+        try:
+            isin = stock.get_etf_isin(t)
+        except Exception as e:  # noqa: BLE001
+            print(t, "isin ERR", repr(e)[:150]); continue
+        print(t, "isin", isin)
+        out = None
+        for bld in ("dbms/MDC/STAT/standard/MDCSTAT04501", "dbms/MDC/STAT/standard/MDCSTAT04601"):
             try:
-                cp = getattr(stock, fn)(f, t_, t)
-                print(t, fn, "cols", list(cp.columns), len(cp))
-                sh = cp
-                break
+                out = krx_post(bld, isuCd=isin, strtDd=f, endDd=t_)
+                key = next(iter(out)) if out else None
+                data = out.get("output") or out.get("OutBlock_1") or []
+                print(t, bld, "keys", list(out.keys()), "n", len(data), "sample", data[:1])
+                if data:
+                    break
             except Exception as e:  # noqa: BLE001
-                print(t, fn, "ERR", repr(e)[:150])
-        if sh is None or sh.empty:
+                print(t, bld, "ERR", repr(e)[:200])
+        if not out:
             continue
-        shcol = next((c for c in sh.columns if "상장" in c), None)
-        for dt, r in nv.iterrows():
-            if dt in sh.index and shcol:
-                shares = float(sh.loc[dt, shcol]); nav = float(r["NAV"])
-                rows.append({"date": dt.strftime("%Y-%m-%d"), "ticker": t, "nav": nav,
-                             "shares": shares, "aum": shares * nav})
+        data = out.get("output") or out.get("OutBlock_1") or []
+        for r in data:
+            ks = r.keys()
+            shk = next((k for k in ks if "LIST_SHRS" in k), None)
+            nvk = next((k for k in ks if k == "LST_NAV" or k == "NAV"), None)
+            dk = next((k for k in ks if k == "TRD_DD"), None)
+            if not (shk and nvk and dk):
+                continue
+            to_f = lambda v: float(str(v).replace(",", ""))
+            rows.append({"date": r[dk].replace("/", "-"), "ticker": t, "nav": to_f(r[nvk]),
+                         "shares": to_f(r[shk]), "aum": to_f(r[shk]) * to_f(r[nvk])})
     h = pd.DataFrame(rows)
     if h.empty:
         print("no data"); return 1
