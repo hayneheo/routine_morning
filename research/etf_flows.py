@@ -82,15 +82,23 @@ def main() -> int:
         if s.empty:
             continue
         s["dsh"] = s["shares"].diff()
-        s.loc[0, "dsh"] = None
         s["flow"] = s["dsh"] * s["nav"] / 1e8
-        item = {"name": name, "aum_eok": s.iloc[-1]["aum"] / 1e8, "nav": s.iloc[-1]["nav"],
+        newly = s.iloc[0]["date"] > START.isoformat() and s.iloc[0]["date"] > "2025-12-20"
+        if newly:
+            s.loc[0, "flow"] = s.loc[0, "shares"] * s.loc[0, "nav"] / 1e8  # 상장일 최초 설정
+        else:
+            s.loc[0, "flow"] = 0.0
+        item = {"name": name, "aum_eok": s.iloc[-1]["shares"] * s.iloc[-1]["nav"] / 1e8, "nav": s.iloc[-1]["nav"],
                 "shares": s.iloc[-1]["shares"], "first_date": s.iloc[0]["date"], "flows": {}}
         for k, bd in periods.items():
             bdate = bd.isoformat()
             base = s[s["date"] <= bdate]
             if base.empty:
-                item["flows"][k] = {"base": None, "note": "수집 시작일 이후 상장 또는 데이터 없음"}
+                if newly:
+                    item["flows"][k] = {"base": "상장일 " + s.iloc[0]["date"], "flow_eok": float(s["flow"].sum()),
+                                        "shares_chg": float(s["shares"].iloc[-1]), "note": "상장 이후 누적"}
+                else:
+                    item["flows"][k] = {"base": None, "note": "데이터 없음"}
                 continue
             bsh = base.iloc[-1]["shares"]
             seg = s[s["date"] > base.iloc[-1]["date"]]
