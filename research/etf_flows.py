@@ -27,21 +27,31 @@ def daily(d: date):
 
 
 def main() -> int:
-    end_try = date.today()
-    rows, cols_printed = [], False
-    d = START
-    while d <= end_try:
-        if d.weekday() < 5:
-            df = daily(d)
-            if df is not None:
-                if not cols_printed:
-                    print("columns:", list(df.columns)); cols_printed = True
-                for t in TICKERS:
-                    if t in df.index:
-                        r = df.loc[t]
-                        rows.append({"date": d.isoformat(), "ticker": t, "nav": float(r["NAV"]),
-                                     "shares": float(r["상장좌수"]), "aum": float(r["순자산총액"])})
-        d += timedelta(days=1)
+    f, t_ = START.strftime("%Y%m%d"), date.today().strftime("%Y%m%d")
+    rows = []
+    for t in TICKERS:
+        try:
+            nv = stock.get_etf_ohlcv_by_date(f, t_, t)
+            print(t, "etf cols", list(nv.columns), len(nv))
+        except Exception as e:  # noqa: BLE001
+            print(t, "ohlcv ERR", repr(e)[:150]); continue
+        sh = None
+        for fn in ("get_market_cap_by_date",):
+            try:
+                cp = getattr(stock, fn)(f, t_, t)
+                print(t, fn, "cols", list(cp.columns), len(cp))
+                sh = cp
+                break
+            except Exception as e:  # noqa: BLE001
+                print(t, fn, "ERR", repr(e)[:150])
+        if sh is None or sh.empty:
+            continue
+        shcol = next((c for c in sh.columns if "상장" in c), None)
+        for dt, r in nv.iterrows():
+            if dt in sh.index and shcol:
+                shares = float(sh.loc[dt, shcol]); nav = float(r["NAV"])
+                rows.append({"date": dt.strftime("%Y-%m-%d"), "ticker": t, "nav": nav,
+                             "shares": shares, "aum": shares * nav})
     h = pd.DataFrame(rows)
     if h.empty:
         print("no data"); return 1
