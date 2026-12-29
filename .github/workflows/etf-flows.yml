@@ -1,0 +1,30 @@
+name: etf-flows
+
+# 지정 ETF 순자산과 기간별 자금 유출입 (수동 실행, 공개 시세만 사용)
+on:
+  workflow_dispatch:
+
+jobs:
+  flows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r collector/requirements.txt
+      - run: mkdir -p research/results
+      - name: 수집과 계산
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
+        run: python research/etf_flows.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-flows
+          path: |
+            research/results/etf_flows.json
+            research/results/etf_hist.csv
